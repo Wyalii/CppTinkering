@@ -8,7 +8,7 @@ int main()
     
     char string1[7] = "helllo";
     int str1Counter = 0;
-    for(int i = 0;i < 7; i++)
+    for(int i = 0;i < string1[i]; i++)
     {
       if(string1[i] != '\0')
       {
@@ -43,7 +43,7 @@ int main()
     */ 
          
     fgets(string2,80,stdin);
-    for(int i = 0; i < 80; i++)
+    for(int i = 0; string2[i]; i++)
     {
       if(string2[i] == 'A')
       {
@@ -64,29 +64,29 @@ int main()
     cout<<endl;
     char string3[25];
     int daxuruliCounter = 0;
-    int mrgvaliCounter = 0;
+    int gaxsniliCounter = 0;
     fgets(string3,25,stdin);
-    for(int i = 0; i < 25; i++)
+    for(int i = 0; string3[i]; i++)
     {
-      if(string3[i] == '(' || string3[i] == ')')
+      if(string3[i] == '(')
       {
-        mrgvaliCounter++;
-      }else if(string3[i] == '[' || string3[i] == ']')
+        gaxsniliCounter++;
+      }else if( string3[i] == ')')
       {
         daxuruliCounter++;
       }
     }
 
-    if(daxuruliCounter == mrgvaliCounter)
+    if(daxuruliCounter == gaxsniliCounter)
     {
-      cout<<"daxuruli da mrgvali frcxilebis raodenoba ertnairia"<<endl;
+      cout<<"daxuruli da gaxsnili frcxilebis raodenoba ertnairia"<<endl;
       cout<<endl;
       cout<< "daxuruli: "<<daxuruliCounter<<endl;
-      cout<< "mrgvali: "<<mrgvaliCounter<<endl;
+      cout<< "gaxsnili: "<<gaxsniliCounter<<endl;
     }else{
-        cout<<"daxuruli da mrgvali frcxilebis raodenoba ar aris ertnairi"<<endl;
+        cout<<"daxuruli da gaxsnili frcxilebis raodenoba ar aris ertnairi"<<endl;
         cout<< "daxuruli: "<<daxuruliCounter<<endl;
-        cout<< "mrgvali: "<<mrgvaliCounter<<endl;
+        cout<< "gaxsnili: "<<gaxsniliCounter<<endl;
     }
 
     // 4 
@@ -96,11 +96,12 @@ int main()
     int bIndex = -1;
     cout<<"sheavse masivi string4 (max - 15 char):"<<endl;
     fgets(string4,16,stdin);
-    for(int i = 0; i < 16; i++)
+    for(int i = 0; string4[i]; i++)
     {
       if(string4[i] == 'b')
       {
-        bIndex = i;
+        bIndex = i+1;
+        break;
       }
     }
 
@@ -108,7 +109,7 @@ int main()
     {
         cout<<"shemotanil maivshi ar aris b char (lowercase)"<<endl;
     }else{
-        cout<<"b char pozicia (index): "<<bIndex<<endl;
+        cout<<"b char pozicia: "<<bIndex<<endl;
     }
     cout<<endl;
 
@@ -119,14 +120,11 @@ int main()
     cout<<"sheavse string 5 masivi (max - 25 char)"<<endl;
     fgets(string5,26,stdin);
     
-    for(int i = 0; i < 26; i++)
+    for(int i = 0; string5[i]; i++)
     {
-      if(string5[i] == 'A' || string5[i]== 'a')
+      if((string5[i] == 'A' || string5[i]== 'a') && (i == 0 || string5[i-1] == ' '))
       {
-        if(string5[i]== 0 || string5[i-1] == ' ')
-        {
-            string5Words++;
-        }
+        string5Words++;
       }
     } 
 
@@ -136,7 +134,7 @@ int main()
     // 6
 
     char string6[21] = {'.','.','.','.','.','.','.','.','.','.','?','?', '?', '?', '?', '?', '?', '?', '?', '?', '\0'};
-    for(int i = 0; i <21;i++)
+    for(int i = 0; string6[i];i++)
     {
       if(string6[i] == '.')
       {
@@ -148,7 +146,7 @@ int main()
     }
     cout<<"string 6 elementebi:" <<endl;
     cout<<endl;
-    for(int i = 0; i < 21; i++)
+    for(int i = 0; string6[i]; i++)
     {
       cout<<string6[i]<<endl;
     }
@@ -160,7 +158,7 @@ int main()
     int firstWordLenght = 0;
     cout<<"shemoitane string 7 (max 24 char)"<<endl;
     fgets(string7,25,stdin);
-    for(int i = 0; i <25; i++)
+    for(int i = 0; string7[i]; i++)
     {
         if(string7[i] == ' ')
         {
@@ -177,9 +175,9 @@ int main()
     cout<<"shemoitane string 8 (max 24 char)"<<endl;
     fgets(string8,25,stdin);
     string8[0] = toupper(string8[0]);
-    for(int i= 0; i < 25; i++)
+    for(int i= 0; string8[i]; i++)
     {
-      if(string8[i - 1] == ' ')
+      if(string8[i - 1] == ' ' || i == 0)
       {
         string8[i] = toupper(string8[i]); 
       }
